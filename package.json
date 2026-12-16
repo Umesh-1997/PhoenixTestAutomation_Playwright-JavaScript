@@ -1,0 +1,21 @@
+{
+  "name": "phoenix-ui-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UI automation project using Playwright and the Page Object Model",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:sanity": "playwright test --grep @sanity",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "allure:report": "allure generate allure-results --clean -o allure-report"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.55.0",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.11.1",
+    "exceljs": "^4.4.0"
+  }
+}

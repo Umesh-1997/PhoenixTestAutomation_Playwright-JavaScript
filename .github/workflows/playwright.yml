@@ -1,0 +1,58 @@
+name: Playwright sanity tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 17 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  sanity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE_URL: ${{ vars.BASE_URL }}
+      PHOENIX_FD_USERNAME: ${{ secrets.PHOENIX_FD_USERNAME }}
+      PHOENIX_FD_PASSWORD: ${{ secrets.PHOENIX_FD_PASSWORD }}
+      PHOENIX_SUP_USERNAME: ${{ secrets.PHOENIX_SUP_USERNAME }}
+      PHOENIX_SUP_PASSWORD: ${{ secrets.PHOENIX_SUP_PASSWORD }}
+      PHOENIX_ENG_USERNAME: ${{ secrets.PHOENIX_ENG_USERNAME }}
+      PHOENIX_ENG_PASSWORD: ${{ secrets.PHOENIX_ENG_PASSWORD }}
+      PHOENIX_QC_USERNAME: ${{ secrets.PHOENIX_QC_USERNAME }}
+      PHOENIX_QC_PASSWORD: ${{ secrets.PHOENIX_QC_PASSWORD }}
+      PHOENIX_PASSWORD: ${{ secrets.PHOENIX_PASSWORD }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run sanity suite
+        run: npm run test:sanity
+
+      - name: Upload Playwright reports and test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-sanity-artifacts
+          path: |
+            playwright-report/
+            test-results/
+            allure-results/
+          if-no-files-found: ignore
+          retention-days: 14
