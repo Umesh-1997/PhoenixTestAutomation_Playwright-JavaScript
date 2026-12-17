@@ -46,10 +46,11 @@ view it.
 The workflow in `.github/workflows/playwright.yml` runs the sanity suite on
 pushes, pull requests, and manual dispatch. It installs Chromium, runs the
 tests headlessly, and uploads Playwright and Allure artifacts even when a test
-fails. Configure `BASE_URL` as a repository variable if the default URL should
-not be used. Configure the role usernames and passwords as repository secrets
-using the `PHOENIX_*` names listed above; `PHOENIX_PASSWORD` can provide a
-shared password.
+fails. Configure `BASE_URL` and the role usernames as repository variables
+using the `PHOENIX_*_USERNAME` names listed below. Keep role passwords in
+repository secrets using the `PHOENIX_*_PASSWORD` names; `PHOENIX_PASSWORD`
+can provide a shared password. Passwords should not be stored as visible
+variables.
 
 ## Sign-in and Create Job scenario
 
