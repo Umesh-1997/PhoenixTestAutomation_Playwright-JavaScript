@@ -86,11 +86,9 @@ class CreateJobPage {
     return optionNames;
   }
 
-  async listAvailableOptionNames(dropdown, listbox, { required = false } = {}) {
+  async listAvailableOptionNames(dropdown, listbox) {
     await dropdown.evaluate(element => element.click());
-    if (required) {
-      await expect(dropdown).toHaveAttribute('aria-expanded', 'true');
-    } else if ((await dropdown.getAttribute('aria-expanded')) !== 'true') {
+    if ((await dropdown.getAttribute('aria-expanded')) !== 'true') {
       return [];
     }
 
@@ -162,9 +160,7 @@ class CreateJobPage {
   }
 
   async selectRandomDeviceCombination() {
-    const oemNames = shuffle(
-      await this.listAvailableOptionNames(this.oemDropdown, this.oemListbox, { required: true }),
-    );
+    const oemNames = shuffle(await this.listAvailableOptionNames(this.oemDropdown, this.oemListbox));
     if (oemNames.length === 0) {
       throw new Error('No enabled OEM options are available.');
     }
